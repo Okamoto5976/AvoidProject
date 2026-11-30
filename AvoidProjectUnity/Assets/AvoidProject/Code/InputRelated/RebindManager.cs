@@ -8,13 +8,16 @@ public class RebindManager : MonoBehaviour
     //Index操作は　状態　つないだコントローラーや　画面によってIndexの制限を変更して
     //使いまわす
 
-    [SerializeField] private List<RebindKeyEntry> m_rebindActionKeyList;
-    [SerializeField] private List<RebindKeyEntry> m_rebindUIKeyList;
-    private int m_rebindKeyIndex;
+    [SerializeField] private List<RebindKeyEntry> m_rebindActionKeyBoardList;
+    [SerializeField] private int m_keyBoardLeftLength;
+    [SerializeField] private int m_keyBoardRightLength;
+    private int m_rebindKeyBoardIndex;
 
 
     [SerializeField] private List<RebindControllerEntry> m_rebindActionControllerList;
-    [SerializeField] private List<RebindControllerEntry> m_rebindUIControllerList;
+    [SerializeField] private int m_controllerLeftLength;
+    [SerializeField] private int m_controllerRightLength;
+    private int m_rebindControllerIndex;
 
     [SerializeField] private GameObject m_somethingInputGuidePanel;
 
@@ -28,7 +31,7 @@ public class RebindManager : MonoBehaviour
         m_inputProvider = provider;
         m_action = m_inputProvider.InputActions;
 
-        foreach(var entry in m_rebindActionKeyList)
+        foreach(var entry in m_rebindActionKeyBoardList)
         {
             entry.m_action = m_action.asset.FindAction(entry.m_actionName);
             UpdateKeyDisplay(entry);
@@ -40,17 +43,17 @@ public class RebindManager : MonoBehaviour
                 );
         }
 
-        foreach (var entry in m_rebindUIKeyList)
-        {
-            entry.m_action = m_action.asset.FindAction(entry.m_actionName);
-            UpdateKeyDisplay(entry);
+        //foreach (var entry in m_rebindUIKeyList)
+        //{
+        //    entry.m_action = m_action.asset.FindAction(entry.m_actionName);
+        //    UpdateKeyDisplay(entry);
 
-            RebindKeyEntry target = entry;
+        //    RebindKeyEntry target = entry;
 
-            entry.m_keyButton.onClick.AddListener(
-                () => StartRebind(target)
-                );
-        }
+        //    entry.m_keyButton.onClick.AddListener(
+        //        () => StartRebind(target)
+        //        );
+        //}
 
         foreach(var entry in m_rebindActionControllerList)
         {
@@ -67,36 +70,38 @@ public class RebindManager : MonoBehaviour
 
     public void OpenKeyConfig()
     {
-        m_rebindKeyIndex = -1;
-        foreach(var entry in m_rebindActionKeyList)
+        m_rebindKeyBoardIndex = -1;
+        m_rebindControllerIndex = -1;
+        foreach(var entry in m_rebindActionKeyBoardList)
         {
             entry.m_button.SetAnim(false);
         }
 
-        foreach(var entry in m_rebindUIKeyList)
+        foreach(var entry in m_rebindActionControllerList)
         {
             entry.m_button.SetAnim(false);
         }
     }
 
-    public void UpdateKeyConfigSelect(Vector2 input)
+    public void UpdateKeyBoardConfigSelect(Vector2 input)
     {
         if(input == Vector2.zero) return;
 
-        if(m_rebindKeyIndex == -1)
+        //最初に入力すると始まる場所
+        if(m_rebindKeyBoardIndex == -1)
         {
-            m_rebindKeyIndex = 0;
+            m_rebindKeyBoardIndex = 0;
             //Anim
-            m_rebindActionKeyList[0].m_button.SetAnim(true);
+            m_rebindActionKeyBoardList[0].m_button.SetAnim(true);
             return;
         }
 
-        int column = m_rebindKeyIndex >= 10 ? 1 : 0;
-        int row = m_rebindKeyIndex >= 10
-            ? m_rebindKeyIndex - 10
-            : m_rebindKeyIndex;
+        int column = m_rebindKeyBoardIndex >= m_keyBoardLeftLength ? 1 : 0;
+        int row = m_rebindKeyBoardIndex >= m_keyBoardLeftLength
+            ? m_rebindKeyBoardIndex - m_keyBoardLeftLength
+            : m_rebindKeyBoardIndex;
 
-        int oldIndex = m_rebindKeyIndex;
+        int oldIndex = m_rebindKeyBoardIndex;
 
         if(input.x > 0)
         {
@@ -116,48 +121,34 @@ public class RebindManager : MonoBehaviour
             row++;
         }
 
-        int maxRow = column == 0 ? 9 : 3;
+        int maxRow = column == 0 ? m_keyBoardLeftLength - 1 : m_keyBoardRightLength - 1;
 
         row = Mathf.Clamp(row, 0, maxRow);
 
-        m_rebindKeyIndex = column == 0
+        m_rebindKeyBoardIndex = column == 0
             ? row
-            : row + 10;
+            : row + m_keyBoardLeftLength;
 
-        Debug.Log(m_rebindKeyIndex);
+        Debug.Log(m_rebindKeyBoardIndex);
 
-        if(oldIndex >= 10)
-        {
-            m_rebindUIKeyList[oldIndex - 10].m_button.SetAnim(false);
-        }
-        else
-        {
-            m_rebindActionKeyList[oldIndex].m_button.SetAnim(false);
-        }
+        m_rebindActionKeyBoardList[oldIndex].m_button.SetAnim(false);
 
-        if(m_rebindKeyIndex >= 10)
-        {
-            m_rebindUIKeyList[row].m_button.SetAnim(true);
-        }
-        else
-        {
-            m_rebindActionKeyList[row].m_button.SetAnim(true);
-        }
+        m_rebindActionKeyBoardList[m_rebindKeyBoardIndex].m_button.SetAnim(true);
     }
 
     public void DecideRebind()
     {
         RebindKeyEntry entry = null;
 
-        if (m_rebindKeyIndex == -1) return;
+        if (m_rebindKeyBoardIndex == -1) return;
 
-        if(m_rebindKeyIndex >= 10)
+        if(m_rebindKeyBoardIndex >= 10)
         {
-            entry = m_rebindUIKeyList[m_rebindKeyIndex - 10];
+            entry = m_rebindActionKeyBoardList[m_rebindKeyBoardIndex - 10];
         }
         else
         {
-            entry = m_rebindActionKeyList[m_rebindKeyIndex];
+            entry = m_rebindActionKeyBoardList[m_rebindKeyBoardIndex];
 
         }
 

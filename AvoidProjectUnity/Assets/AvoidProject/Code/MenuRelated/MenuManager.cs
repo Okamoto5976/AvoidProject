@@ -225,7 +225,7 @@ public class MenuManager : MonoBehaviour
     //矢印キーで操作（asdwでもいい）
     private void OnInputMove(Vector2 input)
     {
-        m_rebindManager.UpdateKeyConfigSelect(input);
+        m_rebindManager.UpdateKeyBoardConfigSelect(input);
         m_audioVolumeController.SelectInput(input);
 
         int x;

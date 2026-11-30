@@ -1821,7 +1821,6 @@ MonoBehaviour:
   - m_button: {fileID: 1286449061}
     m_actionName: UI/Menu
     m_bindingIndex: 0
-  m_rebindUIKeyList:
   - m_button: {fileID: 1562410352}
     m_actionName: UI/Submit
     m_bindingIndex: 0
@@ -1834,6 +1833,8 @@ MonoBehaviour:
   - m_button: {fileID: 452033974}
     m_actionName: UI/Detail
     m_bindingIndex: 0
+  m_rightLength: 4
+  m_leftLength: 10
   m_rebindActionControllerList:
   - m_button: {fileID: 1902821814}
     m_actionName: Player/Sprint
