@@ -14,7 +14,7 @@ public class RebindManager : MonoBehaviour
     private int m_rebindKeyBoardIndex;
 
 
-    [SerializeField] private List<RebindControllerEntry> m_rebindActionControllerList;
+    [SerializeField] private List<RebindKeyEntry> m_rebindActionControllerList;
     [SerializeField] private int m_controllerLeftLength;
     [SerializeField] private int m_controllerRightLength;
     private int m_rebindControllerIndex;
@@ -26,6 +26,19 @@ public class RebindManager : MonoBehaviour
     private InputProvider m_inputProvider;
     private InputSystem_Actions m_action;
 
+    private void Awake()
+    {
+        foreach(var k in m_rebindActionKeyBoardList)
+        {
+            k.m_deviceType = InputDeviceType.Keyboard;
+        }
+
+        foreach(var c in m_rebindActionControllerList)
+        {
+            c.m_deviceType = InputDeviceType.Controller;
+        }
+    }
+
     public void Initialize(InputProvider provider)
     {
         m_inputProvider = provider;
@@ -34,7 +47,7 @@ public class RebindManager : MonoBehaviour
         foreach(var entry in m_rebindActionKeyBoardList)
         {
             entry.m_action = m_action.asset.FindAction(entry.m_actionName);
-            UpdateKeyDisplay(entry);
+            UpdateDisplay(entry);
 
             RebindKeyEntry target = entry;
 
@@ -43,27 +56,15 @@ public class RebindManager : MonoBehaviour
                 );
         }
 
-        //foreach (var entry in m_rebindUIKeyList)
-        //{
-        //    entry.m_action = m_action.asset.FindAction(entry.m_actionName);
-        //    UpdateKeyDisplay(entry);
-
-        //    RebindKeyEntry target = entry;
-
-        //    entry.m_keyButton.onClick.AddListener(
-        //        () => StartRebind(target)
-        //        );
-        //}
-
         foreach(var entry in m_rebindActionControllerList)
         {
             entry.m_action = m_action.asset.FindAction(entry.m_actionName);
-            UpdateControllerDisplay(entry);
+            UpdateDisplay(entry);
 
-            RebindControllerEntry target = entry;
+            RebindKeyEntry target = entry;
 
             entry.m_keyButton.onClick.AddListener(
-                () => StartControllerRebind(target)
+                () => StartRebind(target)
                 );
         }
     }
@@ -85,6 +86,8 @@ public class RebindManager : MonoBehaviour
 
     public void UpdateKeyBoardConfigSelect(Vector2 input)
     {
+        //if (InputDeviceState.CurrentDevice != InputDeviceType.Keyboard) return;
+
         if(input == Vector2.zero) return;
 
         //最初に入力すると始まる場所
@@ -129,28 +132,82 @@ public class RebindManager : MonoBehaviour
             ? row
             : row + m_keyBoardLeftLength;
 
-        Debug.Log(m_rebindKeyBoardIndex);
-
         m_rebindActionKeyBoardList[oldIndex].m_button.SetAnim(false);
 
         m_rebindActionKeyBoardList[m_rebindKeyBoardIndex].m_button.SetAnim(true);
     }
 
-    public void DecideRebind()
+    public void UpdateControllerConfigSelect(Vector2 input)
+    {
+        //if (InputDeviceState.CurrentDevice != InputDeviceType.Controller) return;
+
+        if (input == Vector2.zero) return;
+
+        //最初に入力すると始まる場所
+        if (m_rebindControllerIndex == -1)
+        {
+            m_rebindControllerIndex = 0;
+            //Anim
+            m_rebindActionControllerList[0].m_button.SetAnim(true);
+            return;
+        }
+
+        int column = m_rebindControllerIndex >= m_controllerLeftLength ? 1 : 0;
+        int row = m_rebindControllerIndex >= m_controllerLeftLength
+            ? m_rebindControllerIndex - m_controllerLeftLength
+            : m_rebindControllerIndex;
+
+        int oldIndex = m_rebindControllerIndex;
+
+        if (input.x > 0)
+        {
+            column = 1;
+        }
+        else if (input.x < 0)
+        {
+            column = 0;
+        }
+
+        if (input.y > 0)
+        {
+            row--;
+        }
+        else if (input.y < 0)
+        {
+            row++;
+        }
+
+        int maxRow = column == 0 ? m_controllerLeftLength - 1 : m_controllerRightLength - 1;
+
+        row = Mathf.Clamp(row, 0, maxRow);
+
+        m_rebindControllerIndex = column == 0
+            ? row
+            : row + m_controllerLeftLength;
+
+        m_rebindActionControllerList[oldIndex].m_button.SetAnim(false);
+
+        m_rebindActionControllerList[m_rebindControllerIndex].m_button.SetAnim(true);
+    }
+
+    public void DecideKeyBoardRebind()
     {
         RebindKeyEntry entry = null;
 
         if (m_rebindKeyBoardIndex == -1) return;
 
-        if(m_rebindKeyBoardIndex >= 10)
-        {
-            entry = m_rebindActionKeyBoardList[m_rebindKeyBoardIndex - 10];
-        }
-        else
-        {
-            entry = m_rebindActionKeyBoardList[m_rebindKeyBoardIndex];
+        entry = m_rebindActionKeyBoardList[m_rebindKeyBoardIndex];
 
-        }
+        StartRebind(entry);
+    }
+
+    public void DecideControllerRebind()
+    {
+        RebindKeyEntry entry = null;
+
+        if (m_rebindControllerIndex == -1) return;
+
+        entry = m_rebindActionControllerList[m_rebindControllerIndex];
 
         StartRebind(entry);
     }
@@ -162,16 +219,7 @@ public class RebindManager : MonoBehaviour
         m_inputProvider.DeleteRebind();
     }
 
-    private void UpdateKeyDisplay(RebindKeyEntry entry)
-    {
-        //Debug.LogWarning($"Entry Kind{entry.m_action}");
-
-        entry.UpdateKeyText(
-            entry.m_action.GetBindingDisplayString(entry.m_bindingIndex)
-            );
-    }
-
-    private void UpdateControllerDisplay(RebindControllerEntry entry)
+    private void UpdateDisplay(RebindKeyEntry entry)
     {
         entry.UpdateKeyText(
             entry.m_action.GetBindingDisplayString(entry.m_bindingIndex)
@@ -183,23 +231,45 @@ public class RebindManager : MonoBehaviour
     {
         if (m_rebindingOperation != null) return;
 
+        //リバインド開始
+        m_inputProvider.UIDisable();
+
+        //Debug.Log(
+        //    $"Action: {entry.m_action.name}\n" +
+        //    $"Index: {entry.m_bindingIndex}\n" +
+        //    $"Path: {entry.m_action.bindings[entry.m_bindingIndex].path}\n" +
+        //    $"EffectivePath: {entry.m_action.bindings[entry.m_bindingIndex].effectivePath}"
+        //);
+
+        string keyMatchPath = "<Keyboard>";
+        string keyExc = "<Gamepad>";
+
+        if (entry.m_deviceType == InputDeviceType.Controller)
+        {
+            keyMatchPath = "<Gamepad>";
+            keyExc = "<Keyboard>";
+        }
+
+        Debug.Log($"{keyMatchPath} {keyExc}");
+
         m_somethingInputGuidePanel.SetActive(true);
 
         entry.m_action.Disable();
 
         m_rebindingOperation = entry.m_action.PerformInteractiveRebinding(entry.m_bindingIndex)
-            .WithControlsHavingToMatchPath("<Keyboard>")//キーボード以外の入力除外
+            .WithControlsHavingToMatchPath(keyMatchPath)//キーボード以外の入力除外
+            .WithControlsExcluding(keyExc)
             .WithCancelingThrough("<Keyboard>/escape")
             .OnComplete(operation =>
             {
+                //Debug.Log($"Selected Control: {operation.selectedControl.path}");
                 operation.Dispose();
                 m_rebindingOperation = null;
-
                 entry.m_action.Enable();
-
                 m_inputProvider.SaveRebind();
-
-                UpdateKeyDisplay(entry);
+                //リバインド終了
+                m_inputProvider.UIEnable();
+                UpdateDisplay(entry);
                 m_somethingInputGuidePanel.SetActive(false);
 
             })
@@ -207,7 +277,8 @@ public class RebindManager : MonoBehaviour
             {
                 operation.Dispose();
                 m_rebindingOperation = null;
-
+                //リバインド終了
+                m_inputProvider.UIEnable();
                 entry.m_action.Enable();
                 m_somethingInputGuidePanel.SetActive(false);
 
@@ -216,13 +287,37 @@ public class RebindManager : MonoBehaviour
         m_rebindingOperation.Start();
     }
 
-    private void StartControllerRebind(RebindControllerEntry entry)
-    {
-        if(m_rebindingOperation != null) return;
-    }
+    //private void StartControllerRebind(RebindControllerEntry entry)
+    //{
+    //    if(m_rebindingOperation != null) return;
+    //}
 
     private void OnDestroy()
     {
         m_rebindingOperation?.Dispose();
+    }
+
+    private void OnEnable()
+    {
+        InputDeviceState.m_onDeviceChange += OnDeviceChange;
+    }
+
+    private void OnDisable()
+    {
+        InputDeviceState.m_onDeviceChange -= OnDeviceChange;
+    }
+
+    private void OnDeviceChange(InputDeviceType deviceType)
+    {
+        switch (deviceType)
+        {
+            case InputDeviceType.Keyboard:
+                // キーボード設定を有効化
+                break;
+
+            case InputDeviceType.Controller:
+                // コントローラー設定を有効化
+                break;
+        }
     }
 }

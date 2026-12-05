@@ -24,5 +24,9 @@ public class RebindKeyEntry
     [System.NonSerialized]
     public InputAction m_action;
 
+    [System.NonSerialized]
+    public InputDeviceType m_deviceType;
+
     public void UpdateKeyText(string text) => m_button.UpdateKeyText(text);
+    public void UpdateButtonImage(Sprite sprite) => m_button.UpdateButtonImage(sprite);
 }

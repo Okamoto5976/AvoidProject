@@ -18,14 +18,17 @@ public class InputProvider
     public event Action OnInputAvoid;
     public event Action<bool> OnInputInteractHold;
     public event Action<bool> OnInputRecover;
-    //public event System.Action OnPlayerDead;   
 
     //Input UI
     public event Action OnInputMenu;
+    public event Action<Vector2> OnNavigateMove;
+    private Vector2 m_navigate;
     private bool m_submit;
     private bool m_cancel;
     private bool m_subAction;
     private bool m_detail;
+    private bool m_left;
+    private bool m_right;
 
 
     public InputProvider()
@@ -47,12 +50,22 @@ public class InputProvider
         m_action.Player.Avoid.performed += OnAvoid;
 
         m_action.UI.Menu.performed += OnMenu;
+        m_action.UI.Navigate.performed += OnNavigate;
         m_action.UI.Submit.performed += OnSubmit;
         m_action.UI.Cancel.performed += OnCancel;
         m_action.UI.SubAction.performed += OnSubAction;
         m_action.UI.Detail.performed += OnDetail;
+        m_action.UI.Left.performed += OnLeft;
+        m_action.UI.Right.performed += OnRight;
 
-        m_action.UI.Menu.performed += OnMenu;
+        foreach (var map in m_action.asset.actionMaps)
+        {
+            foreach (var action in map.actions)
+            {
+                action.performed += OnAnyInput;
+                action.canceled += OnAnyInput;
+            }
+        }
     }
     public void PlayerEnable()
     {
@@ -71,10 +84,10 @@ public class InputProvider
         m_action.UI.Enable();
     }
 
-    //public void UIDisable()
-    //{
-    //    m_action.UI.Disable();
-    //}
+    public void UIDisable()
+    {
+        m_action.UI.Disable();
+    }
 
     private void OnMove(InputAction.CallbackContext context)
     {
@@ -106,21 +119,21 @@ public class InputProvider
     {
         OnInputMenu?.Invoke();
     }
-    private void OnSubmit(InputAction.CallbackContext context)
+    private void OnNavigate(InputAction.CallbackContext context)
     {
-        m_submit = true;
+        m_navigate = context.ReadValue<Vector2>();
+
+        OnNavigateMove?.Invoke(m_navigate);
     }
-    private void OnCancel(InputAction.CallbackContext context)
+    private void OnSubmit(InputAction.CallbackContext context) => m_submit = true;
+    private void OnCancel(InputAction.CallbackContext context) => m_cancel = true;
+    private void OnSubAction(InputAction.CallbackContext context) => m_subAction = true;
+    private void OnDetail(InputAction.CallbackContext context) => m_detail = true;
+    private void OnLeft(InputAction.CallbackContext context) => m_left = true;
+    private void OnRight(InputAction.CallbackContext context) => m_right = true;
+    private void OnAnyInput(InputAction.CallbackContext context)
     {
-        m_cancel = true;
-    }
-    private void OnSubAction(InputAction.CallbackContext context)
-    {
-        m_subAction = true;
-    }
-    private void OnDetail(InputAction.CallbackContext context)
-    {
-        m_detail = true;
+        InputDeviceState.SetDevice(context.control.device);
     }
     public bool IsSubmit
     {
@@ -158,6 +171,25 @@ public class InputProvider
             return result;
         }
     }
+    public bool IsLeft
+    {
+        get
+        {
+            bool result = m_left;
+            m_left = false;
+            return result;
+        }
+    }
+    public bool IsRight
+    {
+        get
+        {
+            bool result = m_right;
+            m_right = false;
+            return result;
+        }
+    }
+
     public void SaveRebind()
     {
         string json = m_action.SaveBindingOverridesAsJson();

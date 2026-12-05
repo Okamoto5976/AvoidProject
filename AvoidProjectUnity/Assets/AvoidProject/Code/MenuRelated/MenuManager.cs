@@ -58,39 +58,27 @@ public class MenuManager : MonoBehaviour
     //InputProvider
     private InputProvider m_inputProvider;
 
-    private InputUIProvider m_inputUiProvider;
-
     private void OnDisable()
     {
         if(m_inputProvider != null)
         {
             m_inputProvider.OnInputMenu -= OnInputMenu;
-        }
+            m_inputProvider.OnNavigateMove -= OnInputMove;
 
-        if(m_inputUiProvider != null)
-        {
-            m_inputUiProvider.OnInputMove -= OnInputMove;
-            m_inputUiProvider.UIDisable();
         }
     }
 
     private void OnEnable()
     {
-        if(m_inputProvider != null)
+        if (m_inputProvider != null)
         {
             m_inputProvider.OnInputMenu += OnInputMenu;
-        }
-
-        if( m_inputUiProvider != null)
-        {
-            m_inputUiProvider.OnInputMove += OnInputMove;
+            m_inputProvider.OnNavigateMove += OnInputMove;
         }
     }
 
     private void Awake()
     {
-        m_inputUiProvider = new InputUIProvider();
-
         m_menuButtons.Add(m_menuTitleButton);//index0
         m_menuButtons.Add(m_menuOptionButton);//index1
         m_menuButtons.Add(m_menuContinuButton);//index2
@@ -116,6 +104,7 @@ public class MenuManager : MonoBehaviour
 
         m_inputProvider = inputProvider;
         m_inputProvider.OnInputMenu += OnInputMenu;
+        m_inputProvider.OnNavigateMove += OnInputMove;
     }
 
     public void SetGameManager(GameManager component)
@@ -151,7 +140,6 @@ public class MenuManager : MonoBehaviour
 
     private void OpenMenu()
     {
-        m_inputUiProvider.UIEnable();
         m_inputProvider.PlayerDisable();
         m_menuPanel.SetActive(true);
         foreach (var b in m_menuButtons)
@@ -164,7 +152,6 @@ public class MenuManager : MonoBehaviour
 
     private void CloseMenu()
     {
-        m_inputUiProvider.UIDisable();
         m_inputProvider.PlayerEnable();
         m_menuPanel.SetActive(false);
     }
@@ -200,7 +187,11 @@ public class MenuManager : MonoBehaviour
         {
             if(m_settingState == SettingState.KeyConfig)
             {
-                m_rebindManager.DecideRebind();
+                m_rebindManager.DecideKeyBoardRebind();
+            }
+            else if(m_settingState == SettingState.ControllerCongfig)
+            {
+                m_rebindManager.DecideControllerRebind();
             }
             else
             {
@@ -208,12 +199,12 @@ public class MenuManager : MonoBehaviour
             }
         }
 
-        if(m_inputUiProvider.IsNext)
+        if(m_inputProvider.IsLeft)
         {
             UpdateSetting(-1);
         }
 
-        if(m_inputUiProvider.IsPrevious)
+        if(m_inputProvider.IsRight)
         {
             UpdateSetting(1);
         }
@@ -226,6 +217,7 @@ public class MenuManager : MonoBehaviour
     private void OnInputMove(Vector2 input)
     {
         m_rebindManager.UpdateKeyBoardConfigSelect(input);
+        m_rebindManager.UpdateControllerConfigSelect(input);
         m_audioVolumeController.SelectInput(input);
 
         int x;
@@ -281,8 +273,6 @@ public class MenuManager : MonoBehaviour
         {
             m_menuButtonsIndex = m_menuButtons.Count - 1;
         }
-
-        Debug.Log("Menu input");
 
         m_menuButtons[index].SetAnim(false);
         m_menuButtons[m_menuButtonsIndex].SetAnim(true);
@@ -364,6 +354,7 @@ public class MenuManager : MonoBehaviour
         m_option.SetActive(false);
         m_keyConfig.SetActive(false);
         m_controllerConfig.SetActive(true);
+        m_rebindManager.OpenKeyConfig();
         ChangeSettingState(SettingState.ControllerCongfig);
 
     }
