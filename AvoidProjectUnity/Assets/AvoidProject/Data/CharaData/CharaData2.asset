@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b633b9e9d00369c44aa24de2b6cbc410, type: 3}
+  m_Name: CharaData2
+  m_EditorClassIdentifier: Assembly-CSharp::CharaDataSO
+  m_charaID: 2
+  m_name: "\u3059\u3089\u307F"
+  m_sprites:
+  - m_expressionID: 1
+    m_sprite: {fileID: -4656080321096521107, guid: a56c62b5d7534b94495b5a11d7b0c3b5, type: 3}
