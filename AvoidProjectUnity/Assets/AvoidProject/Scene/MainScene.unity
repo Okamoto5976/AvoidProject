@@ -2501,6 +2501,7 @@ GameObject:
   - component: {fileID: 649672467}
   - component: {fileID: 649672469}
   - component: {fileID: 649672468}
+  - component: {fileID: 649672471}
   - component: {fileID: 649672470}
   m_Layer: 0
   m_Name: EnemyTest
@@ -2578,6 +2579,18 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &649672471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649672466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c491532dd9e9ef946bb2551b8ae14e72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Renderer
 --- !u!1 &678467099
 GameObject:
   m_ObjectHideFlags: 0

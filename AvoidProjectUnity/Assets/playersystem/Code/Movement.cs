@@ -7,6 +7,8 @@ public class Movement
     private Transform m_transform;
     public event Func<Vector2, Vector2> m_onLimitStage;
 
+    private float m_maxHeight = 4f;
+
     public Movement(
         Rigidbody2D rd,
         Transform target,
