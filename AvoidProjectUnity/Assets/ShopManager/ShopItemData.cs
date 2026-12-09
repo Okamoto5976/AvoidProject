@@ -21,4 +21,13 @@ public class ShopItemData : ScriptableObject
     [SerializeField] private List<ShopItem> m_Items = new List<ShopItem>();
 
     public IReadOnlyList<ShopItem> Items => m_Items;
+
+    public ShopItem GetItemData(int id)
+    {
+        foreach (ShopItem item in m_Items)
+        {
+            if (item.Id == id) return item;
+        }
+        return null;
+    }
 }

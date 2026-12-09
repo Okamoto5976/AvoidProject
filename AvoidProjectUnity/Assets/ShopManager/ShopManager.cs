@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>購入結果。UI側で結果ごとに表示を変えられるようにする。</summary>
 public enum PurchaseResult
@@ -19,9 +20,11 @@ public class ShopManager : MonoBehaviour
 {
     /// <summary>何度でも購入できるポーションのID。</summary>
     public const int PotionId = 1;
+    public const int ITEM_MAX = 7;
 
     [SerializeField] private ShopMoneyData m_MoneyData;
     [SerializeField] private ShopItemData m_ItemData;
+    [SerializeField] private List<Button> m_Buttons;
 
     private ShopRuntimeData m_ShopRuntimeData;
     private Dictionary<int, ShopItem> m_ItemDict;
@@ -51,6 +54,14 @@ public class ShopManager : MonoBehaviour
                 continue;
             }
             m_ItemDict.Add(item.Id, item);
+        }
+        for (int i = 0; i < ITEM_MAX; i++)
+        {
+            int id = i + 1;
+            m_Buttons[i].onClick.AddListener(() => Purchase(id));
+            ShopItem item = m_ItemData.GetItemData(id);
+            Debug.Log(id, m_Buttons[i].gameObject);
+            m_Buttons[i].gameObject.GetComponentInChildren<Text>().text = item.ItemName;
         }
     }
 

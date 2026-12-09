@@ -15,6 +15,7 @@ public class ShopTest : MonoBehaviour
     }
 
     [SerializeField] private ShopManager m_ShopManager;
+    [SerializeField] private ShopItemData m_ItemData;
     [SerializeField] private ItemButton[] m_ItemButtons;
 
     private void Start()
@@ -24,6 +25,9 @@ public class ShopTest : MonoBehaviour
             // ラムダ内でループ変数を使うため、ローカルにコピーしておく
             int id = itemButton.m_Id;
             itemButton.m_Button.onClick.AddListener(() => OnClickBuy(id));
+            ShopItem item = m_ItemData.GetItemData(id);
+            Debug.Log(id, itemButton.m_Button.gameObject);
+            itemButton.m_Button.gameObject.GetComponentInChildren<Text>().text = item.ItemName;
         }
     }
 
