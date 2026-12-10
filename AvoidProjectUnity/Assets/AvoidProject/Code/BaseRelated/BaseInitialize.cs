@@ -2,15 +2,16 @@ using UnityEngine;
 
 public class BaseInitialize : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    //Dataの初期化（セーブロードは除外）
+    //Enemyの選択　３つから選択
+    //前回のRunTimeDataを引継ぎ（Shopの一部は除外）
+    public void GameStart()
     {
-        
+
     }
 
-    // Update is called once per frame
-    void Update()
+    public void GameLoad()
     {
-        
+
     }
 }
