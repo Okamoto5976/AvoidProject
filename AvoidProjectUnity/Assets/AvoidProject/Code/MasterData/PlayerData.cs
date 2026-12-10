@@ -4,7 +4,7 @@ using UnityEngine;
 public class PlayerData : ScriptableObject
 {
     [SerializeField] private int m_hp = 3;
-    [SerializeField] private int m_dhp = 0;
+    [SerializeField] private int m_dhp = 1;
     [SerializeField] private float m_speed = 5f;
     [SerializeField] private float m_sprintSpeed = 10f;
     [SerializeField] private float m_attackStateDuration = 0.3f;
@@ -15,12 +15,13 @@ public class PlayerData : ScriptableObject
     [SerializeField] private int m_justAvoidFrame = 5;
 
     [SerializeField] private float m_hitRadius = 1f;
-    [SerializeField] private float m_interactRange = 2f;
+    [SerializeField] private float m_interactRange = 1.5f;
     [SerializeField] private float m_interactHoldTime = 1.5f;
 
     [SerializeField] private float m_recoverMoveSpeed = 2f;
     [SerializeField] private float m_recoverDuration = 2f;
     [SerializeField] private int m_recoverValue = 100;
+    [SerializeField] private float m_damageInvincibleDuration = 1.5f;
 
     public int HP => m_hp;
     public int Dhp => m_dhp;
@@ -41,6 +42,7 @@ public class PlayerData : ScriptableObject
     public float RecoverMoveSpeed => m_recoverMoveSpeed;
     public float RecoverDuration => m_recoverDuration;
     public int RecoverValue => m_recoverValue;
+    public float DamageInvincibleDuration => m_damageInvincibleDuration;
 
 
     public MeleeAttackData m_attackData = new();

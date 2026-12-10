@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MeleeAction : Action
+public class MeleeAction : EnemyAction
 {
     private readonly MeleeActionData m_actionData;
 
@@ -13,7 +13,7 @@ public class MeleeAction : Action
 
     public override void Execute()
     {
-        Debug.Log("Enemy‚ÌUŒ‚");
+        //Debug.Log("Enemy‚ÌUŒ‚");
 
         m_attackClass.Attack();
 

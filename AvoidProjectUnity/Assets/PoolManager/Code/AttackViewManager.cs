@@ -43,25 +43,78 @@ public class AttackViewManager : MonoBehaviour
     /// <param name="attack">çUåÇÇÃÉfÅ[É^</param>
     public void AttackView(Attack attack)
     {
-        //Debug.Log("çUåÇó\çêï\é¶");
-        GameObject obj = m_AttackViewPool.GenerateFromPool();
-        SpriteRenderer spriteRenderer = obj.GetComponent<SpriteRenderer>();
-        switch (attack.ShapeType)
+        for (int i = 0; i < attack.Positions.Count; i++)
         {
-            case ShapeType.Box:
-                spriteRenderer.sprite = m_Box;
-                break;
-            case ShapeType.Circle:
-                spriteRenderer.sprite = m_Circle;
-                break;
-        }
+            //Debug.Log("çUåÇó\çêï\é¶");
+            GameObject obj = m_AttackViewPool.GenerateFromPool();
+            Transform transform = obj.transform;
+            SpriteRenderer spriteRenderer = obj.GetComponent<SpriteRenderer>();
 
-        obj.transform.position = attack.Position;
-        obj.transform.localScale = attack.Size;
-        TimedAction action = new();
-        action.Attack = attack;
-        action.Timer = attack.StartupTime;
-        action.Object = obj;
-        m_TimedActions.Add(action);
+            transform.localPosition = attack.Positions[i];
+            if (attack.Parent != null)
+            {
+                transform.parent = attack.Parent;
+            }
+
+            switch (attack.ColliderProperty.ShapeType)
+            {
+                case ShapeType.Box:
+                    ShapingBox(attack.ColliderProperty, spriteRenderer, transform);
+                    break;
+                case ShapeType.Circle:
+                    ShapingCircle(attack.ColliderProperty, spriteRenderer, transform);
+                    break;
+                case ShapeType.Line:
+                    ShapingLine(attack.ColliderProperty, spriteRenderer, transform);
+                    break;
+                case ShapeType.Sector:
+                    ShapingSector(attack.ColliderProperty, spriteRenderer, transform);
+                    break;
+            }
+
+            TimedAction action = new();
+            action.Attack = attack;
+            action.Timer = attack.StartupTime;
+            action.Object = obj;
+            m_TimedActions.Add(action);
+        }
+    }
+
+    private void ShapingBox(ColliderProperty cp, SpriteRenderer sr, Transform tf)
+    {
+        sr.sprite = m_Box;
+        float width = cp.Width;
+        float height = cp.Height;
+        float rotate = cp.Rotate;
+        tf.localScale = new Vector2(width, height);
+        tf.rotation = Quaternion.Euler(0, 0, rotate);
+    }
+
+    private void ShapingCircle(ColliderProperty cp, SpriteRenderer sr, Transform tf)
+    {
+        sr.sprite = m_Circle;
+        float diameter = cp.Radius * 2;
+        tf.localScale = new Vector2(diameter, diameter);
+    }
+
+    private void ShapingLine(ColliderProperty cp, SpriteRenderer sr, Transform tf)
+    {
+        sr.sprite = m_Box;
+        float thickness = cp.Thickness;
+        float length = cp.Length;
+        float direction = cp.Direction;
+        tf.localScale = new Vector2(thickness, length);
+        float rad = direction * Mathf.Deg2Rad;
+        Vector2 dir = new Vector2(-Mathf.Sin(rad), Mathf.Cos(rad));
+        Vector2 center = dir * (length * 0.5f);
+        tf.localPosition += (Vector3)center;
+        tf.rotation = Quaternion.Euler(0, 0, direction);
+    }
+
+    private void ShapingSector(ColliderProperty cp, SpriteRenderer sr, Transform tf)
+    {
+        sr.sprite = m_Circle;
+        float diameter = cp.Radius * 2;
+        tf.localScale = new Vector2(diameter, diameter);
     }
 }

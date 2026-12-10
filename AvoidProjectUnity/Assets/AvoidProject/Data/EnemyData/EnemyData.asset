@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b046f13727d1c334d9b23b8e906acb3d, type: 3}
   m_Name: EnemyData
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  m_team: 1
+  m_hp: 10
   m_enemyScript: {fileID: 11500000, guid: c40ddde9063cdb74baf35c3d1b8f1824, type: 3}
   m_enemyTypeName: TestEnemy
   m_attackSettings:
@@ -29,14 +31,28 @@ MonoBehaviour:
       data:
         m_attackContext:
           Team: 1
-          ShapeType: 1
-          Size: {x: 2, y: 2}
-          Position: {x: 0, y: 0}
+          Damage: 1
+          ColliderProperty:
+            ShapeType: 0
+            Radius: 2
+            Direction: 2
+            Width: 2
+            Height: 2
+            Rotate: 45
+            Thickness: 0
+            Length: 0
+            Angle: 45
+          Positions: []
+          Parent: {fileID: 0}
           StartupTime: 1
           ActiveTime: 1
-          Damage: 1
         m_actionList:
         - rid: 7576007996673097807
+        - rid: 7170619465301491818
+    - rid: 7170619465301491818
+      type: {class: MeleeActionData, ns: , asm: Assembly-CSharp}
+      data:
+        a: 0
     - rid: 7576007996673097807
       type: {class: MeleeActionData, ns: , asm: Assembly-CSharp}
       data:
@@ -46,12 +62,21 @@ MonoBehaviour:
       data:
         m_attackContext:
           Team: 1
-          ShapeType: 0
-          Size: {x: 2, y: 2}
-          Position: {x: 0, y: 0}
+          Damage: 1
+          ColliderProperty:
+            ShapeType: 0
+            Radius: 0
+            Direction: 0
+            Width: 2
+            Height: 2
+            Rotate: 0
+            Thickness: 0
+            Length: 0
+            Angle: 0
+          Positions: []
+          Parent: {fileID: 0}
           StartupTime: 1
           ActiveTime: 1
-          Damage: 1
         m_actionList:
         - rid: 7576007996673097811
     - rid: 7576007996673097811

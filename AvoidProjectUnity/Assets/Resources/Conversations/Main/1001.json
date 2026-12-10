@@ -1,0 +1,50 @@
+{
+  "m_conversationID": 1001,
+  "m_dialogs": [
+    {
+      "m_textID": 1001,
+      "m_charaID": 1,
+      "m_eventID": 0,
+      "m_leftChara": {
+        "m_viewType": 2,
+        "m_charaID": 1,
+        "m_expressionID": 1
+      },
+      "m_rightChara": {
+        "m_viewType": 0,
+        "m_charaID": 0,
+        "m_expressionID": 0
+      }
+    },
+    {
+      "m_textID": 1002,
+      "m_charaID": 2,
+      "m_eventID": 0,
+      "m_leftChara": {
+        "m_viewType": 0,
+        "m_charaID": 0,
+        "m_expressionID": 0
+      },
+      "m_rightChara": {
+        "m_viewType": 2,
+        "m_charaID": 2,
+        "m_expressionID": 1
+      }
+    },
+    {
+      "m_textID": 1003,
+      "m_charaID": 1,
+      "m_eventID": 0,
+      "m_leftChara": {
+        "m_viewType": 2,
+        "m_charaID": 1,
+        "m_expressionID": 1
+      },
+      "m_rightChara": {
+        "m_viewType": 0,
+        "m_charaID": 0,
+        "m_expressionID": 0
+      }
+    }
+  ]
+}

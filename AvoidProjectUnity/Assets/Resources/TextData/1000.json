@@ -1,0 +1,19 @@
+{
+  "m_texts": [
+    {
+      "m_textID": 1001,
+      "m_jpText": "こんにちは！",
+      "m_enText": "Hello"
+    },
+    {
+      "m_textID": 1002,
+      "m_jpText": "こんにちは。今日はいい天気だね。",
+      "m_enText": "Hello, Today a good day"
+    },
+    {
+      "m_textID": 1003,
+      "m_jpText": "ああ、また今度",
+      "m_enText": "See you"
+    }
+  ]
+}
