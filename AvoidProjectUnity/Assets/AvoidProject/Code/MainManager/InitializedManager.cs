@@ -13,7 +13,7 @@ public class InitializedManager : MonoBehaviour
 
     [SerializeField] private int m_stageWeaponCount = 4;
 
-    [SerializeField] private RuntimeData m_runtimeData = new();
+    [SerializeField] private GameData m_runtimeData = new();
 
     //GameObjectReference
     [Header("GameObjectReference")]

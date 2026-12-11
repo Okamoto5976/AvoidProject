@@ -146,7 +146,7 @@ public class PlayerController : MonoBehaviour, IDamageable
 
     public void Initialize(
         PlayerData pData,
-        RuntimeData rData,
+        GameData rData,
         StageManager stageManager,
         InputProvider inputProvider)
     {

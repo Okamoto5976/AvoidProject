@@ -6,7 +6,7 @@ public class OnStageSelectButton : MonoBehaviour
     [SerializeField] private GameObject m_EnemyTab;
 
     private StageSelect m_stageSelect;
-    private RuntimeData m_runtimeData;
+    private GameData m_runtimeData;
 
     private void Awake()
     {

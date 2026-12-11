@@ -22,6 +22,13 @@ public class Enhance
     }
 }
 
+[System.Serializable]
+public class EnhanceRuntimeData
+{
+    public int nowCount;
+    public int nowLevel;
+}
+
 [CreateAssetMenu(fileName = "EnhanceData", menuName = "Scriptable Objects/EnhanceData")]
 public class EnhanceData : ScriptableObject
 {

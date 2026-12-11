@@ -1,6 +1,6 @@
 public class StageSelect
 {
-    private RuntimeData m_RuntimeData;
+    private GameData m_RuntimeData;
 
     //EnemyId‚ğŠi”[‚·‚éêŠ‚ªRuntimeData‚É‚È‚¢‚Ì‚Å‰¼‚ÌŠi”[êŠ
     public int EnemyId;
@@ -9,7 +9,7 @@ public class StageSelect
     /// StageSelect‚Ì‰Šú‰»ŠÖ”
     /// </summary>
     /// <param name="data">ƒ‰ƒ“ƒ^ƒCƒ€ƒf[ƒ^</param>
-    public StageSelect(RuntimeData data)
+    public StageSelect(GameData data)
     {
         m_RuntimeData = data;
     }
