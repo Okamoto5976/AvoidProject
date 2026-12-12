@@ -13,5 +13,5 @@ public static class GameDataManager
     public static void AddGold(int amount) => m_data.AddGold(amount);
     public static bool SubstractGold(int amount) => m_data.SubstractGold(amount);
 
-   
+   //RuntimeData以外の　敵のSOのDataにアクセスできるようSOを持たせることを考える
 }

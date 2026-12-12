@@ -57,16 +57,29 @@ public class GameData
     //ロード時にはEnhanceの基準データ（どこからlv1,2なのか）　を確認して強化を適応
 
     //会話回数
+    public List<NPCConversationCount> m_npcConversationCount = new List<NPCConversationCount>();
+
     //EnemyInformation
+    public List<int> m_enemyId;
+
     //purchase Information　which
+    public List<int> m_purchaseEnemyInfoNum;
 
     //===<StageSelectScene>===
     public bool HasTimeLimit;
     //which enemy
+    public int m_selectEnemyId;
     //===<DemeritSelectScene>===
-    //boolでもint(0か1)でも
-
-    //
+    private List<int> m_DebuffList = new();     //後にランタイムデータに移動
 
 
+
+
+}
+
+[System.Serializable]
+public class NPCConversationCount
+{
+    public int ID;
+    public int Count;
 }
