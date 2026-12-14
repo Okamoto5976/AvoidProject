@@ -3,14 +3,14 @@ using UnityEngine;
 
 public static class TextDataLoader
 {
-    private static Dictionary<int, string> m_textCache = new();
+    private static Dictionary<int, LanguageText> m_textCache = new();
 
     public static string GetText(int textID)
     {
         // Ç∑Ç≈Ç…éÊìæçœÇ›Ç»ÇÁÇªÇÃÇ‹Ç‹ï‘Ç∑
-        if (m_textCache.TryGetValue(textID, out string text))
+        if (m_textCache.TryGetValue(textID, out LanguageText data))
         {
-            return text;
+            return data.m_jpText;
         }
 
         Debug.LogError($"TextIDÇ™å©Ç¬Ç©ÇËÇ‹ÇπÇÒ: {textID}");
@@ -41,7 +41,18 @@ public static class TextDataLoader
 
         foreach (TextData textData in data.m_texts)
         {
-            m_textCache[textData.m_textID] = textData.m_jpText;
+            LanguageText languageData = new LanguageText();
+            languageData.m_jpText = textData.m_jpText;
+            languageData.m_enText = textData.m_enText;
+
+            m_textCache[textData.m_textID] = languageData;
         }
     }
+}
+
+[System.Serializable]
+public class LanguageText
+{
+    public string m_jpText;
+    public string m_enText;
 }

@@ -4,17 +4,32 @@ using UnityEngine;
 [System.Serializable]
 public class GameData
 {
-    private int m_gold;
-    public int Gold => m_gold;
+    private const int m_actionCountMax = 5;
+    public int ActionCountMax => m_actionCountMax;
+    public int ActionCount;
+
+    public void ResetActionCount()
+    {
+        ActionCount = m_actionCountMax;
+    }
+
+    public bool SubstractActionCount(int amount)
+    {
+        if (ActionCount < amount) return false;
+        ActionCount -= amount;
+        return true;
+    }
+
+    public int Gold;
     public void AddGold(int amount)
     {
-        m_gold += amount;
+        Gold += amount;
     }
 
     public bool SubstractGold(int amount)
     {
-        if (m_gold < amount) return false;
-        m_gold -= amount;
+        if (Gold < amount) return false;
+        Gold -= amount;
         return true;
     }
     //purchase item which (bool)
@@ -22,27 +37,31 @@ public class GameData
     private const int m_potionLimit = 5;
     public int PotionLimit => m_potionLimit;
 
-    private int m_potionAmount;
-    public int PotionAmount => m_potionAmount;
+    public int PotionAmount;
     public void UpdatePotionAmount(int amount)
     {
-        m_potionAmount = amount;
+        PotionAmount = amount;
     }
 
     public void AddPotion(int amount)
     {
-        m_potionAmount += amount;
+        PotionAmount += amount;
     }
 
-    private List<int> m_PurchasedItemIds = new List<int>();
+    public List<int> PurchasedItemIds = new List<int>();
 
     public bool IsPurchased(int id)
     {
-        return m_PurchasedItemIds.Contains(id);
+        return PurchasedItemIds.Contains(id);
     }
     public void AddItem(int id)
     {
-        m_PurchasedItemIds.Add(id);
+        PurchasedItemIds.Add(id);
+    }
+
+    public void ResetItem()
+    {
+        PurchasedItemIds.Clear();
     }
 
     //enhance player value (int)
@@ -60,7 +79,16 @@ public class GameData
     public List<NPCConversationCount> m_npcConversationCount = new List<NPCConversationCount>();
 
     //EnemyInformation
-    public List<int> m_enemyId;
+    private List<int> m_enemyIds;
+    public List<int> EnemyIds => m_enemyIds;
+    public void AddEnemyID(int id)
+    {
+        m_enemyIds.Add(id);
+    }
+    public void ResetEnemyIDs()
+    {
+        m_enemyIds.Clear();
+    }
 
     //purchase InformationÅ@which
     public List<int> m_purchaseEnemyInfoNum;
