@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 public static class GameDataManager
 {
@@ -13,12 +14,32 @@ public static class GameDataManager
         m_data = new GameData();
     }
 
+    public static int GetActionCountMax() => m_data.ActionCountMax;
     public static int GetActionCount() => m_data.ActionCount;
-    public static void ResetActionCount() => m_data.ResetActionCount();
-    public static bool SubstractActionCount(int amount) => m_data.SubstractActionCount(amount);
+    public static void ResetActionCount()
+    {
+        m_data.ResetActionCount();
+        UpdateActionCount?.Invoke();
+    }
+    public static bool SubstractActionCount(int amount)
+    {
+        UpdateActionCount?.Invoke();
+        return m_data.SubstractActionCount(amount);
+    }
+    public static event Action UpdateActionCount;
+
     public static int GetGold() => m_data.Gold;
-    public static void AddGold(int amount) => m_data.AddGold(amount);
-    public static bool SubstractGold(int amount) => m_data.SubstractGold(amount);
+    public static void AddGold(int amount)
+    {
+        m_data.AddGold(amount);
+        UpdateGold?.Invoke();
+    }
+    public static bool SubstractGold(int amount)
+    {
+        UpdateGold?.Invoke();
+        return m_data.SubstractGold(amount);
+    }
+    public static event Action UpdateGold;
 
     //potion
 

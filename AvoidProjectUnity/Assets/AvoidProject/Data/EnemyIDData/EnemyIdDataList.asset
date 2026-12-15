@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyIdDataList
   m_enemyIdDataList:
   - {fileID: 11400000, guid: 3151886258310e54d91fd02863778a43, type: 2}
+  - {fileID: 11400000, guid: 967a02772444a704ca145615fc18736a, type: 2}
+  - {fileID: 11400000, guid: 06356923ad5271045a6ff8596e6d9129, type: 2}

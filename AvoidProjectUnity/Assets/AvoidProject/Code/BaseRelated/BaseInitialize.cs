@@ -13,6 +13,7 @@ public class BaseInitialize : MonoBehaviour
     //saveをロードした場合
 
     //2点の違うところは　敵のIDとかShopとかのリセット
+    [SerializeField] private BaseDisplay m_baseDisplay;
     [SerializeField] private SaveManager m_saveManager;
 
     [SerializeField] private BaseManager m_baseManager;
@@ -21,9 +22,10 @@ public class BaseInitialize : MonoBehaviour
 
     private void Awake()
     {
+        GameDataManager.Initialize();
+        Initialize();
         ManagerInitialize();
 
-        GameDataManager.Initialize();
     }
 
     public void Initialize()
@@ -58,6 +60,7 @@ public class BaseInitialize : MonoBehaviour
 
     public void ManagerInitialize()
     {
+        m_baseDisplay.Initialize();
         m_saveManager.Initialize();
 
         m_baseManager.SetManager(m_saveManager);

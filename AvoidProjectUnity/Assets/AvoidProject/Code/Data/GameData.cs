@@ -79,7 +79,7 @@ public class GameData
     public List<NPCConversationCount> m_npcConversationCount = new List<NPCConversationCount>();
 
     //EnemyInformation
-    private List<int> m_enemyIds;
+    private List<int> m_enemyIds = new List<int>();
     public List<int> EnemyIds => m_enemyIds;
     public void AddEnemyID(int id)
     {
